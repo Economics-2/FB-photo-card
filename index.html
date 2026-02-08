@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নির্বাচনী ম্যানুয়াল কভার ডিজাইনার</title>
+    <style>
+        :root {
+            --primary-green: #00a651;
+            --primary-red: #ed1c24;
+            --text-color: #333;
+            --bg-color: #f4f4f4;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Editor and Preview Layout */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Editor Panel Styling */
+        .editor-panel {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex: 1 1 350px;
+            max-width: 450px;
+        }
+
+        .editor-panel h2 {
+            margin-top: 0;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            font-size: 100px;
+            opacity: 0;
+            right: 0;
+            top: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-btn {
+            border: 2px dashed var(--border-color);
+            color: #555;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover .file-upload-btn {
+            border-color: var(--primary-green);
+            background-color: #eef9f0;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        button#download-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button#download-btn:hover {
+            background-color: #008a42;
+        }
+
+        /* Preview Canvas Styling */
+        .preview-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex: 2 1 500px;
+        }
+
+        #canvas-container {
+            background-color: #fff;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            /* Default 9:16 aspect ratio */
+            width: 450px;
+            height: 800px;
+        }
+
+        #canvas-container.ratio-1-1 {
+            width: 600px;
+            height: 600px;
+        }
+
+        /* Canvas Content Elements */
+        .canvas-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .top-border {
+            height: 60px;
+            background-color: var(--primary-green);
+            width: 100%;
+        }
+
+        .bottom-border {
+            height: 60px;
+            background: linear-gradient(to right, var(--primary-green) 50%, var(--primary-red) 50%);
+            width: 100%;
+        }
+
+        .header-section {
+            text-align: center;
+            padding: 20px;
+            flex-grow: 0;
+        }
+
+        #preview-header {
+            font-size: 32px;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        #preview-sub-header {
+            background-color: #e06666;
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        .middle-section {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        #logo-area {
+            max-width: 80%;
+            max-height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #preview-logo {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+        }
+
+        .footer-section {
+            text-align: center;
+            padding: 20px;
+            flex-grow: 0;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        #preview-footer p {
+            margin: 5px 0;
+        }
+
+        /* Background Image Layer */
+        #background-layer {
+            position: absolute;
+            top: 60px; /* Below top border */
+            bottom: 60px; /* Above bottom border */
+            left: 0;
+            right: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            display: none; /* Hidden by default */
+        }
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="editor-panel">
+            <h2>ডিজাইন এডিটর</h2>
+
+            <div class="form-group">
+                <label>অনুপাত নির্বাচন করুন:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="aspect-ratio" value="9:16" checked> ৯:১৬ (পোর্ট্রেট)</label>
+                    <label><input type="radio" name="aspect-ratio" value="1:1"> ১:১ (বর্গাকার)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ছবি প্রদর্শন:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="show-logo-check" checked> লোগো দেখান</label>
+                    <label><input type="checkbox" id="show-bg-check"> ব্যাকগ্রাউন্ড ছবি দেখান</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="header-text">শিরোনাম (Header Text):</label>
+                <input type="text" id="header-text" value="ত্রয়োদশ জাতীয় সংসদ নির্বাচন">
+            </div>
+
+            <div class="form-group">
+                <label for="sub-header-text">উপ-শিরোনাম (Sub-Header Text):</label>
+                <input type="text" id="sub-header-text" value="ভোটগ্রহণকারী কর্মকর্তাগণের প্রশিক্ষণ">
+            </div>
+
+            <div class="form-group">
+                <label for="logo-upload">লোগো আপলোড (Logo Upload):</label>
+                <div class="file-upload">
+                    <div class="file-upload-btn">ফাইল নির্বাচন করুন</div>
+                    <input type="file" id="logo-upload" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="bg-upload">ব্যাকগ্রাউন্ড ছবি আপলোড (Background Image):</label>
+                <div class="file-upload">
+                    <div class="file-upload-btn">ফাইল নির্বাচন করুন</div>
+                    <input type="file" id="bg-upload" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="footer-text">ফুটার টেক্সট (Footer Text):</label>
+                <textarea id="footer-text" rows="4">বাংলাদেশ নির্বাচন কমিশন
+নির্বাচনী প্রশিক্ষণ ইনস্টিটিউট
+www.ecs.gov.bd</textarea>
+            </div>
+
+            <button id="download-btn">ডাউনলোড করুন</button>
+        </div>
+
+        <div class="preview-container">
+            <div id="canvas-container">
+                <div id="background-layer"></div>
+                <div class="canvas-content">
+                    <div class="top-border"></div>
+                    <div class="header-section">
+                        <h1 id="preview-header">ত্রয়োদশ জাতীয় সংসদ নির্বাচন</h1>
+                        <div id="preview-sub-header">ভোটগ্রহণকারী কর্মকর্তাগণের প্রশিক্ষণ</div>
+                    </div>
+                    <div class="middle-section">
+                        <div id="logo-area">
+                            <img id="preview-logo" src="image_2.png" alt="Logo" style="clip-path: inset(30% 20% 30% 20%); transform: scale(2);">
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <div id="preview-footer">
+                            <p>বাংলাদেশ নির্বাচন কমিশন</p>
+                            <p>নির্বাচনী প্রশিক্ষণ ইনস্টিটিউট</p>
+                            <p>www.ecs.gov.bd</p>
+                        </div>
+                    </div>
+                    <div class="bottom-border"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const canvasContainer = document.getElementById('canvas-container');
+        const aspectRatioRadios = document.getElementsByName('aspect-ratio');
+        const showLogoCheck = document.getElementById('show-logo-check');
+        const showBgCheck = document.getElementById('show-bg-check');
+        const headerInput = document.getElementById('header-text');
+        const subHeaderInput = document.getElementById('sub-header-text');
+        const footerInput = document.getElementById('footer-text');
+        const logoUpload = document.getElementById('logo-upload');
+        const bgUpload = document.getElementById('bg-upload');
+        const downloadBtn = document.getElementById('download-btn');
+
+        const previewHeader = document.getElementById('preview-header');
+        const previewSubHeader = document.getElementById('preview-sub-header');
+        const previewFooter = document.getElementById('preview-footer');
+        const logoArea = document.getElementById('logo-area');
+        const previewLogo = document.getElementById('preview-logo');
+        const backgroundLayer = document.getElementById('background-layer');
+
+        // --- Event Listeners for Real-time Updates ---
+
+        // Aspect Ratio Change
+        aspectRatioRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === '1:1') {
+                    canvasContainer.classList.add('ratio-1-1');
+                } else {
+                    canvasContainer.classList.remove('ratio-1-1');
+                }
+            });
+        });
+
+        // Toggle Logo and Background
+        showLogoCheck.addEventListener('change', (e) => {
+            logoArea.style.display = e.target.checked ? 'flex' : 'none';
+        });
+        showBgCheck.addEventListener('change', (e) => {
+            backgroundLayer.style.display = e.target.checked ? 'block' : 'none';
+        });
+
+        // Text Updates
+        headerInput.addEventListener('input', (e) => previewHeader.innerText = e.target.value);
+        subHeaderInput.addEventListener('input', (e) => previewSubHeader.innerText = e.target.value);
+        footerInput.addEventListener('input', (e) => {
+            previewFooter.innerHTML = e.target.value.split('\n').map(line => `<p>${line}</p>`).join('');
+        });
+
+        // Image Uploads
+        function handleImageUpload(inputElement, targetElement, isBackground = false) {
+            inputElement.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        if (isBackground) {
+                            targetElement.style.backgroundImage = `url('${event.target.result}')`;
+                        } else {
+                            targetElement.src = event.target.result;
+                            // Reset default styling for user uploaded logo
+                            targetElement.style.clipPath = 'none';
+                            targetElement.style.transform = 'none';
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        handleImageUpload(logoUpload, previewLogo);
+        handleImageUpload(bgUpload, backgroundLayer, true);
+
+        // Default Footer Text Initialization
+        footerInput.dispatchEvent(new Event('input'));
+
+
+        // --- Download Functionality ---
+        downloadBtn.addEventListener('click', () => {
+            // Use html2canvas to capture the canvas container
+            html2canvas(canvasContainer, {
+                scale: 2, // Increase scale for better quality
+                useCORS: true, // Enable cross-origin resource sharing for images
+                backgroundColor: null // Ensure transparent background where applicable
+            }).then(canvas => {
+                // Create a temporary link to download the image
+                const link = document.createElement('a');
+                link.download = 'election-manual-cover.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+
+    </script>
+</body>
+</html>
+
